@@ -1,0 +1,30 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: JumpMed
+
+  datasource:
+    url: ${LOCAL_DB_URL}
+    username: ${LOCAL_DB_USERNAME}
+    password: ${LOCAL_DB_PASSWORD}
+    # Pour MySQL, décommente et adapte :
+    # url: ${LOCAL_DB_MYSQL_URL}
+    # username: ${LOCAL_DB_MYSQL_USERNAME}
+    # password: ${LOCAL_DB_MYSQL_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    # Pour production :
+    # hibernate:
+    #   ddl-auto: validate
+
+server:
+  port: 8086
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-time: ${JWT_EXPIRATION_TIME}

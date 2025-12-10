@@ -1,0 +1,14 @@
+package com.jumpy.JumpMed.enums;
+
+public enum Specialization {
+
+	GENERAL_PRACTICE,
+	PEDIATRICS,
+	CARDIOLOGY,
+	DERMATOLOGY,
+	NEUROLOGY,
+	PSYCHIATRY,
+	DENTISTRY,
+	OPHTAMOLOGY,
+	EMERGENCY_MEDECINE
+}
