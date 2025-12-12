@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html" charset="UTF-8"/>
+    <style>
+        body{ font-family:Inter,Arial,sans-serif;background-color:#f4f4f4;margin:0;padding:0}
+        .container {max-width:600px; margin:20px auto;background-color:#ffffff;border-radius: 8px;overflow}
+        .header {background-color:#f97316; color: #ffffff;padding :20px; text-align:center;}
+        .content {padding :30px; line-height: 1.6: color: #333333;}
+        .detail-box {background-color: #fff7ed; padding: 15px; border-radius: 4px; margin-bottom: 20px;}
+        .footer { background-color:#eeeeee; color: #666666;padding :20px; text-align:center; font-size: 0.9em}
+    </style>
+    <title>Appointment Cancellation</title>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Appointment Cancellation</h1>
+
+    </div>
+    <div class="content">
+        <p> Dear <strong th:text="${recipientName}"></strong>,</p>
+        <p> please note that the following appointment has been canceled by <strong th:text="${cancellingPartyName}"></strong></p>
+        <div class="detail-box">
+            <p><strong>Patient:</strong><span th:text="${patientFullName}"></span></p>
+            <p><strong>Doctor:</strong><span th:text="${doctorName}"></span></p>
+            <p><strong>Initial Appointment Time:</strong><span th:text="${appointmentTime}"></span></p>
+            <p><strong>Canceled by:</strong><span th:text="${cancellingPartyName}"></span></p>
+        </div>
+        <p> we apologize for any inconvenience. Please reschedule or contact the order party if necessary.</p>
+        <p> The JumpMed health Team</p>
+    </div>
+    <div class="footer">
+        &copy2026 jumpMed Health All right reserved
+    </div>
+</div>
+</body>
+</html>

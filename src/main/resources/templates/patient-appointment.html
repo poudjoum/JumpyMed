@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://tymeleaf.org" lang="en">
+<head>
+    <title>Appointment Confirmed</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <style>
+        body { font-family: Inter, Arial, sans-serif; background-color:#f4f4f4; margin: 0; padding: 0; }
+        .container { max-width:600px; margin:20px auto; background-color: #ffffff; border-radius:8px; overflow;}
+        .header { background-color: #22c55e; color: #ffffff; padding: 20px 0; text-align: center;}
+        .content { padding: 30px; text-align: left; line-height: 1.6; color: #333333;}
+        .detail-box { background-color:#f7f7f7; padding: 15px; border-radius: 4px; margin-bottom: 20px;}
+        .button-container{ text-align: center; margin: 20px 0;}
+        .button { display: inline-block; padding: 12px 25px; background-color:#22c55e; color: #ffffff; text-decoration:none; border-radius:8px;}
+        .footer { background-color:#eeeeee; color: #666666; padding: 20px; text-align: center;font-size:0.9em; }
+
+    </style>
+</head>
+<body>
+ <div class="container">
+     <div class="header">
+         <h2>Appointment Confirmed!</h2>
+
+     </div>
+     <div class="content">
+         <p> Dear <strong th:text="${patientName}"></strong>,</p>
+         <p> Your appointment with <span th:text="${doctorName}"></span></p> has been successfully scheduled. We look for detail
+         <div class="detail-box">
+             <p><strong>Doctor: Dr. </strong><span th:text="${doctorName}"></span></p>
+             <p><strong>Date & Time: </strong><span th:text="${appointmentTime}"></span></p>
+             <p><strong>Purpose of Consultation: </strong><span th:text="${purposeOfConsultation}"></span></p>
+             <p><strong>Type</strong><span th:text="${isVirtual ?'Virtual Consultation' :'In-Person Appointment'}"></span></p>
+             <div th:if="${isVirtual}" >
+                 <p><strong>Meeting Link: </strong><span th:text="${meetingLink}"></span></p>
+                 <div class="button-container">
+                     <a th:href="${meetingLink}" class="button">Join Consultation</a>
+
+                 </div>
+                 <p style="...">Please click the button above a few minute before your schedule time.</p>
+             </div>
+             <p>If you have any questions, please visit Your account dashboard.</p>
+             <p>Thank you for your attendance.<br> The JumpMed Health Team</p>
+         </div>
+     </div>
+     <div class="footer">
+         &copy<span th:text="${T(java.time.year).now()}">2026</span> JumpMed Health. All rights reserved.
+     </div>
+ </div>
+
+</body>
+</html>

@@ -21,6 +21,19 @@ spring:
     # hibernate:
     #   ddl-auto: validate
 
+  mail:   # <-- bien aligné sous spring
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USER}
+    password: ${MAIL_PASS}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
 server:
   port: 8086
 
@@ -28,3 +41,8 @@ security:
   jwt:
     secret: ${JWT_SECRET}
     expiration-time: ${JWT_EXPIRATION_TIME}
+login:
+  link:http://localhost:4200/login
+password:
+  reset:
+    link:http://localhost:4200/reset-password?code=

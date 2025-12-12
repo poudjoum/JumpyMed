@@ -5,7 +5,6 @@ import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.jumpy.JumpMed.users.entity.User;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -23,9 +22,10 @@ import lombok.NoArgsConstructor;
 public class NotificationDto {
 
 	private Long id;
-	@NotBlank(message="Receipient is required")
-	private String receipient;
+	@NotBlank(message="Recipient is required")
+	private String recipient;
 	private String message ;
+	private String subject;
 	
 	private final LocalDateTime createdAt=LocalDateTime.now();
 	private String templateName;
