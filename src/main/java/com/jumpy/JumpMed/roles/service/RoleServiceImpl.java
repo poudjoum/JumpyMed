@@ -1,9 +1,11 @@
 package com.jumpy.JumpMed.roles.service;
 
+import com.jumpy.JumpMed.exceptions.NotFoundException;
 import com.jumpy.JumpMed.res.Response;
 import com.jumpy.JumpMed.roles.entity.Role;
 import com.jumpy.JumpMed.roles.repo.RoleRepo;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,22 +25,43 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public Response<Role> updateRole(Role roleRequest) {
-        return null;
+
+        Role role=roleRepo.findById(roleRequest.getId()).
+                orElseThrow(()-> new NotFoundException("Role not found"));
+        role.setName(roleRequest.getName());
+        Role updateRole=roleRepo.save(role);
+        return  Response.<Role>builder()
+                .statusCode(200).
+                message("role updated successfully").
+                data(updateRole).
+                build();
+
     }
 
     @Override
     public Response<List<Role>> getAllRoles() {
+        List<Role> roles=roleRepo.findAll();
+        return Response.<List<Role>>builder()
+                .statusCode(200)
+                .message("Roles retrieved successfully")
+                .data(roles).build();
+    }
+
+    @Override
+    public Response<Role> getRoleById(long roleId) {
         return null;
     }
 
     @Override
-    public Response<Role> getRoleById(int roleId) {
-        return null;
-    }
-
-    @Override
-    public Response<?> deleteRoleById(int roleId) {
-        return null;
+    public Response<?> deleteRoleById(long roleId) {
+        if(!roleRepo.existsById(roleId)){
+            throw new NotFoundException("Role not found");
+        }
+        roleRepo.deleteById(roleId);
+        return Response.builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("Role deleted successfully")
+                .build();
     }
 
     @Override

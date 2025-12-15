@@ -9,19 +9,22 @@ spring:
     url: ${LOCAL_DB_URL}
     username: ${LOCAL_DB_USERNAME}
     password: ${LOCAL_DB_PASSWORD}
-    # Pour MySQL, décommente et adapte :
-    # url: ${LOCAL_DB_MYSQL_URL}
-    # username: ${LOCAL_DB_MYSQL_USERNAME}
-    # password: ${LOCAL_DB_MYSQL_PASSWORD}
+    driver-class-name: org.postgresql.Driver   # ou com.mysql.cj.jdbc.Driver si tu utilises MySQL
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      pool-name: JumpMedHikariCP
 
   jpa:
     hibernate:
-      ddl-auto: update
-    # Pour production :
-    # hibernate:
-    #   ddl-auto: validate
+      ddl-auto: update   # ⚠️ en dev/test. En prod → validate
+    show-sql: false       # utile en dev pour voir les requêtes SQL
+    properties:
+      hibernate:
+        format_sql: true
 
-  mail:   # <-- bien aligné sous spring
+  mail:
     host: smtp.gmail.com
     port: 587
     username: ${MAIL_USER}
@@ -33,6 +36,13 @@ spring:
           starttls:
             enable: true
             required: true
+    default-encoding: UTF-8
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: false   # pratique en dev pour recharger les templates sans redémarrer
 
 server:
   port: 8086
@@ -41,8 +51,10 @@ security:
   jwt:
     secret: ${JWT_SECRET}
     expiration-time: ${JWT_EXPIRATION_TIME}
+
 login:
-  link:http://localhost:4200/login
+  link: http://localhost:4200/login
+
 password:
   reset:
-    link:http://localhost:4200/reset-password?code=
+    link: http://localhost:4200/reset-password?code=

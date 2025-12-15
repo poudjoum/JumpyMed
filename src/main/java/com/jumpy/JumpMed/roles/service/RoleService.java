@@ -9,7 +9,7 @@ public interface RoleService {
     Response<Role> createRole(Role roleRequest);
     Response<Role> updateRole(Role roleRequest);
     Response<List<Role>> getAllRoles();
-    Response<Role> getRoleById(int roleId);
-    Response<?> deleteRoleById(int roleId);
+    Response<Role> getRoleById(long roleId);
+    Response<?> deleteRoleById(long roleId);
     Response<Role> deleteRoleByName(String roleName);
 }

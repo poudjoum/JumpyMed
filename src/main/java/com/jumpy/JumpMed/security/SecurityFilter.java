@@ -37,7 +37,7 @@ public class SecurityFilter {
 			ex.accessDeniedHandler(customAccessDenialhandler)
 			 	.authenticationEntryPoint(customAuthenticationEntryPoint))
 		.authorizeHttpRequests(req->
-				req.requestMatchers("/api/auth/**","/api/doctors/**").permitAll()
+				req.requestMatchers("/swagger-ui.html","/swagger-ui/**","/v3/api-docs","/v3/api-docs/**","/api/auth/**","/api/doctors/**").permitAll()
 					.anyRequest().authenticated())
 		.sessionManagement(mag->
 				mag.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

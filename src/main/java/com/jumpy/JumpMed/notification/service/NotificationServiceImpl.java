@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class NotificationServiceImpl implements NotifocationService {
+public class NotificationServiceImpl implements NotificationService {
 
     private final NotificationRepo notificationRepo;
     private final JavaMailSender mailSender;
@@ -44,6 +44,7 @@ public class NotificationServiceImpl implements NotifocationService {
             if (notificationDto.getTemplateName() != null) {
                 Context context = new Context();
                 context.setVariables(notificationDto.getTemplateVariables());
+                log.info("TemplateName reçu: {}", notificationDto.getTemplateName());
                 String htmlContent = templateEngine.process(notificationDto.getTemplateName(), context);
                 helper.setText(htmlContent, true);
             } else {

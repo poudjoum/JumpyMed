@@ -19,7 +19,7 @@ public class RegistrationRequest {
 	private String licenseNumber ;// if user is a doctor licence of the doctor
 	@NotBlank(message="Email is required")
 	@Email
-	private String Email;
+	private String email;
 	private List<String> roles;
 	@NotBlank(message="Password is required")
 	private String password;

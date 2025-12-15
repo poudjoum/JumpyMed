@@ -1,13 +1,8 @@
 package com.jumpy.JumpMed;
 
-import com.jumpy.JumpMed.notification.dto.NotificationDto;
-import com.jumpy.JumpMed.notification.service.NotifocationService;
-import com.jumpy.JumpMed.users.entity.User;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
